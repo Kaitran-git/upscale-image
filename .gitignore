@@ -16,5 +16,6 @@ dist-ssr/
 .vscode/
 .idea/
 
-# Temp & Workspaces
+# Internal Docs & Workspaces
+docs/
 .superpowers/
