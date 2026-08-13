@@ -82,7 +82,7 @@ export default function DropZone({ onFilesSelected }) {
   const selectSampleImage = async (sample) => {
     const response = await fetch(sample.src);
     const blob = await response.blob();
-    const file = new File([blob], `${sample.id}.png`, { type: 'image/png' });
+    const file = new File([blob], `${sample.id}.svg`, { type: 'image/svg+xml' });
     if (onFilesSelected) {
       onFilesSelected([file]);
     }
