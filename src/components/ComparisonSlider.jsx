@@ -148,7 +148,7 @@ export default function ComparisonSlider({
             }}
           />
 
-          {/* Original Image (Left Clip Layer) */}
+          {/* Original Image (Left Clip Layer) - NO BORDER RIGHT to prevent dual line artifact on zoom */}
           <div
             style={{
               position: 'absolute',
@@ -156,8 +156,7 @@ export default function ComparisonSlider({
               left: 0,
               bottom: 0,
               width: `${sliderPosition}%`,
-              overflow: 'hidden',
-              borderRight: '2px solid #ffffff'
+              overflow: 'hidden'
             }}
           >
             <img
@@ -185,7 +184,7 @@ export default function ComparisonSlider({
           Upscaled ({scaleFactor}x) {upscaledWidth ? `• ${upscaledWidth} × ${upscaledHeight}px` : ''}
         </div>
 
-        {/* Draggable Split Divider Line & Handle */}
+        {/* Single Draggable Split Divider Line & Handle */}
         <div
           className="slider-divider"
           onMouseDown={onMouseDownSlider}
@@ -217,7 +216,8 @@ export default function ComparisonSlider({
               justifyContent: 'center',
               color: '#ffffff',
               fontSize: '11px',
-              fontWeight: 'bold'
+              fontWeight: 'bold',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.5)'
             }}
           >
             ↔

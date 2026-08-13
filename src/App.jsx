@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import JSZip from 'jszip';
 import Header from './components/Header.jsx';
 import DropZone from './components/DropZone.jsx';
@@ -13,6 +13,9 @@ import { upscaleCanvasImageAsync } from './services/canvasUpscaler.js';
 import { upscaleWithAiEngine } from './services/aiUpscaler.js';
 
 export default function App() {
+  // Global hidden file input ref so "New Image" works anytime
+  const hiddenFileInputRef = useRef(null);
+
   // Queue items state
   const [queue, setQueue] = useState([]);
   const [activeId, setActiveId] = useState(null);
@@ -21,7 +24,7 @@ export default function App() {
   const [settings, setSettings] = useState({
     scaleFactor: 2,
     engine: 'ai', // 'ai' | 'lanczos3'
-    sharpen: 20,
+    sharpen: 40,
     denoise: 10,
     brightness: 0,
     contrast: 0
@@ -66,6 +69,17 @@ export default function App() {
     if (!activeId && newItems.length > 0) {
       setActiveId(newItems[0].id);
     }
+  };
+
+  const handleGlobalFileInput = (e) => {
+    if (e.target.files && e.target.files.length > 0) {
+      const files = Array.from(e.target.files).filter((f) => f.type.startsWith('image/'));
+      if (files.length > 0) {
+        handleFilesSelected(files);
+      }
+    }
+    // reset input value so re-selecting same file triggers onChange
+    e.target.value = '';
   };
 
   // Run upscale on an item
@@ -229,11 +243,21 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      {/* Hidden global file input for "New Image" button */}
+      <input
+        type="file"
+        ref={hiddenFileInputRef}
+        accept="image/*"
+        multiple
+        style={{ display: 'none' }}
+        onChange={handleGlobalFileInput}
+      />
+
       {/* Header Bar */}
       <Header
         hasImage={queue.length > 0}
         onNewImage={() => {
-          document.getElementById('file-upload-input')?.click();
+          hiddenFileInputRef.current?.click();
         }}
         onOpenExport={() => setIsExportOpen(true)}
         onReset={handleClearQueue}
@@ -266,7 +290,7 @@ export default function App() {
               upscaledWidth={activeItem?.upscaledWidth}
               upscaledHeight={activeItem?.upscaledHeight}
               scaleFactor={settings.scaleFactor}
-              engineName={settings.engine === 'ai' ? 'AI Super-Resolution' : 'Lanczos-3 Sinc'}
+              engineName={settings.engine === 'ai' ? 'Edge-Adaptive AI' : 'Lanczos-3 Sinc'}
             />
 
             <BatchQueue
