@@ -1,33 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import { Upload, Image as ImageIcon, Clipboard, Sparkles } from 'lucide-react';
 
-// Built-in sample images encoded as high quality Data URLs for instant loading
 const SAMPLE_IMAGES = [
   {
     id: 'sample-photo',
     title: 'Portrait Photo',
     tag: 'Photo',
-    // 64x64 colorful portrait pattern canvas
-    src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%238b5cf6"/><stop offset="100%" stop-color="%2306b6d4"/></linearGradient></defs><rect width="128" height="128" fill="url(%23g)"/><circle cx="64" cy="50" r="28" fill="%23ffffff" opacity="0.9"/><path d="M 24 110 Q 64 75 104 110 Z" fill="%23ffffff" opacity="0.9"/></svg>'
+    src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" fill="%2318181b"/><circle cx="64" cy="50" r="28" fill="%23f4f4f5" opacity="0.9"/><path d="M 24 110 Q 64 75 104 110 Z" fill="%23f4f4f5" opacity="0.9"/></svg>'
   },
   {
     id: 'sample-art',
     title: 'Digital Art',
     tag: 'Anime / Art',
-    src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%23ec4899"/><stop offset="100%" stop-color="%238b5cf6"/></linearGradient></defs><rect width="128" height="128" fill="url(%23g2)"/><polygon points="64,16 110,96 18,96" fill="%2306b6d4" opacity="0.8"/><circle cx="64" cy="64" r="20" fill="%23f8fafc"/></svg>'
+    src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" fill="%2309090b"/><polygon points="64,16 110,96 18,96" fill="%2352525b" opacity="0.8"/><circle cx="64" cy="64" r="20" fill="%23ffffff"/></svg>'
   },
   {
     id: 'sample-text',
     title: 'Text & Graphics',
     tag: 'Text / Logo',
-    src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" fill="%230f1423"/><text x="64" y="55" font-family="sans-serif" font-size="22" font-weight="bold" fill="%2306b6d4" text-anchor="middle">UPSCALE</text><text x="64" y="85" font-family="sans-serif" font-size="14" font-weight="600" fill="%238b5cf6" text-anchor="middle">4K AI RESOLUTION</text></svg>'
+    src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" fill="%23000000"/><text x="64" y="55" font-family="sans-serif" font-size="20" font-weight="bold" fill="%23ffffff" text-anchor="middle">UPSCALE</text><text x="64" y="85" font-family="sans-serif" font-size="13" font-weight="600" fill="%23a1a1aa" text-anchor="middle">4K ULTRA AI</text></svg>'
   }
 ];
 
 export default function DropZone({ onFilesSelected }) {
   const [isDragOver, setIsDragOver] = useState(false);
 
-  // Clipboard Paste Event Listener
   useEffect(() => {
     const handlePaste = (e) => {
       if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length > 0) {
@@ -78,7 +75,6 @@ export default function DropZone({ onFilesSelected }) {
     }
   };
 
-  // Convert Sample SVG to Blob/File
   const selectSampleImage = async (sample) => {
     const response = await fetch(sample.src);
     const blob = await response.blob();
@@ -97,12 +93,12 @@ export default function DropZone({ onFilesSelected }) {
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         style={{
-          border: isDragOver ? '2px dashed var(--accent-cyan)' : '2px dashed var(--border-glass)',
-          background: isDragOver ? 'rgba(6, 182, 212, 0.08)' : 'var(--bg-card)',
+          border: isDragOver ? '2px dashed #ffffff' : '2px dashed var(--border-glass)',
+          background: isDragOver ? '#121215' : 'var(--bg-card)',
           padding: '48px 24px',
           textAlign: 'center',
           cursor: 'pointer',
-          transition: 'all 0.2s ease'
+          transition: 'all 0.15s ease'
         }}
       >
         <input
@@ -116,22 +112,22 @@ export default function DropZone({ onFilesSelected }) {
         <label htmlFor="file-upload-input" style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
           <div
             style={{
-              width: '64px',
-              height: '64px',
+              width: '56px',
+              height: '56px',
               borderRadius: '50%',
-              background: 'rgba(139, 92, 246, 0.15)',
+              background: '#18181b',
+              border: '1px solid #27272a',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: 'var(--accent-purple)',
-              boxShadow: '0 0 20px rgba(139, 92, 246, 0.3)'
+              color: '#ffffff'
             }}
           >
-            <Upload size={28} />
+            <Upload size={24} />
           </div>
 
           <div>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '6px' }}>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '4px' }}>
               Drag & Drop Image Here
             </h3>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
@@ -139,20 +135,20 @@ export default function DropZone({ onFilesSelected }) {
             </p>
           </div>
 
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.05)', padding: '6px 14px', borderRadius: '20px', fontSize: '0.8rem', color: 'var(--text-muted)', border: '1px solid var(--border-glass)' }}>
-            <Clipboard size={14} /> Tip: You can also paste an image from clipboard (Cmd/Ctrl + V)
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#18181b', padding: '5px 12px', borderRadius: '6px', fontSize: '0.75rem', color: 'var(--text-muted)', border: '1px solid var(--border-glass)' }}>
+            <Clipboard size={13} /> Tip: You can also paste an image from clipboard (Cmd/Ctrl + V)
           </div>
         </label>
       </div>
 
       {/* Try Sample Images */}
       <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
-          <Sparkles size={16} style={{ color: 'var(--accent-cyan)' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
+          <Sparkles size={15} style={{ color: '#ffffff' }} />
           <span>Try a Sample Image</span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
           {SAMPLE_IMAGES.map((sample) => (
             <div
               key={sample.id}
@@ -165,17 +161,17 @@ export default function DropZone({ onFilesSelected }) {
                 flexDirection: 'column',
                 alignItems: 'center',
                 gap: '8px',
-                borderRadius: '12px',
-                background: 'rgba(20, 25, 45, 0.6)'
+                borderRadius: '8px',
+                background: '#09090b'
               }}
             >
               <img
                 src={sample.src}
                 alt={sample.title}
-                style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover' }}
+                style={{ width: '44px', height: '44px', borderRadius: '6px', objectFit: 'cover', border: '1px solid #27272a' }}
               />
               <div style={{ fontSize: '0.8rem', fontWeight: 700, textAlign: 'center' }}>{sample.title}</div>
-              <span style={{ fontSize: '0.7rem', color: 'var(--accent-cyan)', background: 'rgba(6,182,212,0.1)', padding: '2px 8px', borderRadius: '10px' }}>
+              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', background: '#18181b', padding: '2px 6px', borderRadius: '4px' }}>
                 {sample.tag}
               </span>
             </div>

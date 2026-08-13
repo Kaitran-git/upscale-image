@@ -12,27 +12,27 @@ export default function BatchQueue({
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="glass-card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div className="glass-card" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Layers size={18} style={{ color: 'var(--accent-purple)' }} />
-          <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>
+          <Layers size={16} style={{ color: '#ffffff' }} />
+          <h3 style={{ fontSize: '0.9rem', fontWeight: 700 }}>
             Batch Queue ({items.length})
           </h3>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <button className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }} onClick={onClearQueue}>
-            <Trash2 size={14} /> Clear Queue
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <button className="btn btn-secondary" style={{ padding: '5px 10px', fontSize: '0.75rem' }} onClick={onClearQueue}>
+            <Trash2 size={13} /> Clear
           </button>
-          <button className="btn btn-primary" style={{ padding: '6px 14px', fontSize: '0.8rem' }} onClick={onUpscaleAll}>
-            <Play size={14} fill="currentColor" /> Upscale All
+          <button className="btn btn-primary" style={{ padding: '5px 12px', fontSize: '0.75rem' }} onClick={onUpscaleAll}>
+            <Play size={13} fill="currentColor" /> Upscale All
           </button>
         </div>
       </div>
 
       {/* Grid Thumbnail List */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '12px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: '10px' }}>
         {items.map((item) => {
           const isActive = item.id === activeId;
           return (
@@ -41,19 +41,19 @@ export default function BatchQueue({
               onClick={() => onSelectItem && onSelectItem(item.id)}
               style={{
                 position: 'relative',
-                padding: '10px',
-                borderRadius: '12px',
-                background: isActive ? 'rgba(139, 92, 246, 0.15)' : 'rgba(255, 255, 255, 0.03)',
-                border: isActive ? '1.5px solid var(--accent-purple)' : '1px solid var(--border-glass)',
+                padding: '8px',
+                borderRadius: '8px',
+                background: isActive ? '#18181b' : '#09090b',
+                border: isActive ? '1px solid #ffffff' : '1px solid var(--border-glass)',
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px'
+                gap: '10px'
               }}
             >
               {/* Thumbnail */}
-              <div style={{ width: '44px', height: '44px', borderRadius: '8px', overflow: 'hidden', background: '#05070d', flexShrink: 0 }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '6px', overflow: 'hidden', background: '#000000', border: '1px solid #27272a', flexShrink: 0 }}>
                 {item.previewSrc ? (
                   <img src={item.previewSrc} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
@@ -65,19 +65,19 @@ export default function BatchQueue({
 
               {/* Title & Status */}
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: '0.8rem', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {item.name}
                 </div>
                 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
                   {item.status === 'completed' && (
                     <span style={{ fontSize: '0.7rem', color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      <CheckCircle2 size={12} /> Done
+                      <CheckCircle2 size={11} /> Done
                     </span>
                   )}
                   {item.status === 'processing' && (
-                    <span style={{ fontSize: '0.7rem', color: 'var(--accent-cyan)', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      <Loader2 size={12} className="animate-spin" /> {item.progress || 0}%
+                    <span style={{ fontSize: '0.7rem', color: '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      <Loader2 size={11} className="animate-spin" /> {item.progress || 0}%
                     </span>
                   )}
                   {item.status === 'queued' && (
@@ -85,7 +85,7 @@ export default function BatchQueue({
                   )}
                   {item.status === 'error' && (
                     <span style={{ fontSize: '0.7rem', color: '#ef4444', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      <AlertCircle size={12} /> Error
+                      <AlertCircle size={11} /> Error
                     </span>
                   )}
                 </div>
@@ -97,7 +97,7 @@ export default function BatchQueue({
                   e.stopPropagation();
                   if (onRemoveItem) onRemoveItem(item.id);
                 }}
-                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '4px' }}
+                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '2px 4px' }}
                 title="Remove item"
               >
                 ×

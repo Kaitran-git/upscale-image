@@ -1,44 +1,43 @@
 import React from 'react';
-import { Sparkles, Download, Plus, ShieldCheck, RefreshCw } from 'lucide-react';
+import { Sparkles, Download, Plus, ShieldCheck } from 'lucide-react';
 
 export default function Header({
   hasImage = false,
   onNewImage,
-  onOpenExport,
-  onReset
+  onOpenExport
 }) {
   return (
-    <header className="glass-card" style={{ padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderRadius: '16px' }}>
+    <header className="glass-card" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderRadius: '10px' }}>
       {/* Brand Title */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-        <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'var(--accent-gradient)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', boxShadow: '0 4px 20px rgba(139, 92, 246, 0.4)' }}>
-          <Sparkles size={22} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#000000' }}>
+          <Sparkles size={20} />
         </div>
         <div>
-          <h1 style={{ fontSize: '1.25rem', fontWeight: 800, background: 'var(--accent-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <h1 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff' }}>
             SuperRes AI
           </h1>
           <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 500 }}>
-            100% In-Browser Neural Image Upscaler & Resampler
+            Minimalist In-Browser Image Upscaler
           </p>
         </div>
       </div>
 
       {/* Center Security Badge */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(16, 185, 129, 0.1)', padding: '6px 12px', borderRadius: '20px', border: '1px solid rgba(16, 185, 129, 0.2)', fontSize: '0.75rem', color: '#10b981', fontWeight: 600 }}>
-        <ShieldCheck size={14} /> Private & Secure (Zero Server Upload)
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#18181b', padding: '5px 12px', borderRadius: '6px', border: '1px solid #27272a', fontSize: '0.75rem', color: '#a1a1aa', fontWeight: 500 }}>
+        <ShieldCheck size={14} style={{ color: '#ffffff' }} /> 100% In-Browser Privacy
       </div>
 
       {/* Right Actions */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         {hasImage && (
           <>
-            <button className="btn btn-secondary" onClick={onNewImage} style={{ padding: '8px 14px', fontSize: '0.85rem' }}>
-              <Plus size={16} /> New Image
+            <button className="btn btn-secondary" onClick={onNewImage} style={{ padding: '7px 12px', fontSize: '0.8rem' }}>
+              <Plus size={15} /> New Image
             </button>
 
-            <button className="btn btn-primary" onClick={onOpenExport} style={{ padding: '8px 16px', fontSize: '0.85rem' }}>
-              <Download size={16} /> Export Result
+            <button className="btn btn-primary" onClick={onOpenExport} style={{ padding: '7px 14px', fontSize: '0.8rem' }}>
+              <Download size={15} /> Export
             </button>
           </>
         )}
