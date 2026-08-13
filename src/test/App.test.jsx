@@ -6,6 +6,6 @@ import App from '../App.jsx';
 describe('App', () => {
   it('renders application header title', () => {
     render(<App />);
-    expect(screen.getByText('AI Image Upscaler')).toBeInTheDocument();
+    expect(screen.getByText('SuperRes AI')).toBeInTheDocument();
   });
 });
